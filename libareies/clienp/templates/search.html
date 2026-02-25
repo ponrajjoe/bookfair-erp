@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Search</title>
+    <style>
+        :root {
+            --primary: #3E2723;
+            --secondary: #795548;
+            --gold: #BFA07A;
+            --dark: #2D1B18;
+            --light: #F2EEE9;
+            --white: #FFFFFF;
+            --border: #D7CCC8;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: #2C1810;
+        }
+
+        header {
+            background: linear-gradient(to bottom, #FFFFFF, #FDFBF9);
+            padding: 20px 10%;
+            display: flex;
+            align-items: center;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .emblem img {
+            width: 80px;
+            margin-right: 20px;
+        }
+
+        .header-text h1 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        nav {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            padding: 12px 10%;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+        }
+
+        h2, h3 {
+            color: var(--primary);
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th {
+            background: #F9F7F5;
+        }
+
+        .no-results {
+            color: red;
+            font-weight: bold;
+            margin-top: 20px;
+        }footer {
+            background: linear-gradient(to bottom, var(--dark), #1A100E);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 13px;
+            border-top: 4px solid var(--gold);
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+
+        .request-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #FFF8E1;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="emblem">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/TamilNadu_Logo.svg/1200px-TamilNadu_Logo.svg.png"
+            alt="TN Government Emblem">
+    </div>
+    <div class="header-text">
+        <h1>தமிழ்நாடு அரசு</h1>
+        <h3 style="color: var(--secondary); margin: 5px 0;">பொருநை புத்தகத் திருவிழா</h3>
+        <h2>Government of Tamil Nadu - Search Services Portal</h2>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Combined Search -->
+    <div class="card">
+        <h2>📚 Combined Search</h2>
+        <form method="GET">
+            <input type="text" name="book_name" placeholder="Search by Book Name">
+            <input type="text" name="author" placeholder="Search by Author">
+            <input type="number" name="year" placeholder="Search by Year">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- Separate Searches -->
+    <div class="card">
+        <h2>🔎 Separate Search</h2>
+
+        <h3>Search by Book Name</h3>
+        <form method="GET">
+            <input type="text" name="search_book" placeholder="Enter Book Name" required>
+            <button type="submit">Search</button>
+        </form>
+
+        <h3>Search by Author</h3>
+        <form method="GET">
+            <input type="text" name="search_author" placeholder="Enter Author Name" required>
+            <button type="submit">Search</button>
+        </form>
+
+        <h3>Search by Stall No</h3>
+        <form method="GET">
+            <input type="number" name="search_stall" placeholder="Enter Stall No" required>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <!-- Results Section -->
+    {% if searched %}
+        <div class="card">
+            {% if books %}
+                <h2>📖 Search Results</h2>
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Book Name</th>
+                        <th>Author</th>
+                        <th>Year</th>
+                        <th>Stall No</th>
+                    </tr>
+
+                    {% for book in books %}
+                    <tr>
+                        <td>{{ book["id"] }}</td>
+                        <td>{{ book["book_name"] }}</td>
+                        <td>{{ book["author"] }}</td>
+                        <td>{{ book["year"] }}</td>
+                        <td>{{ book["stall_no"] }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            {% else %}
+                <div class="no-results">❌ No books found</div>
+
+                <div class="request-box">
+                    <h3>📩 Request This Book</h3>
+                    <form method="POST">
+                        <input type="text" name="request_book"
+                               placeholder="Enter Book Name" required>
+                        <button type="submit">Send Request</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+</div>
+
+    <footer>
+        &copy; 2026 Designed and Developed by <strong>Joe and John</strong>.
+    </footer>
+
+</body>
+</html>

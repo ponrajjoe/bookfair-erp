@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Book Fair</title>
+    <style>
+        :root {
+            --primary: #3E2723;
+            --secondary: #795548;
+            --gold: #BFA07A;
+            --dark: #2D1B18;
+            --light: #F2EEE9;
+            --white: #FFFFFF;
+            --border: #D7CCC8;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Outfit', 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            background-image: radial-gradient(#D7CCC8 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            color: #2C1810;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Top Bar - Glassmorphism */
+        .top-bar {
+            background: rgba(45, 27, 24, 0.9);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            padding: 8px 10%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(191, 160, 122, 0.3);
+        }
+
+        header {
+            background: linear-gradient(to bottom, #FFFFFF, #FDFBF9);
+            padding: 20px 10%;
+            display: flex;
+            align-items: center;
+            border-bottom: 5px solid var(--gold);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .emblem {
+            width: 70px;
+            height: 70px;
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        .emblem img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .header-text h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .header-text h3 {
+            color: var(--secondary);
+            margin: 3px 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .header-text h2 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 13px;
+            opacity: 0.7;
+            font-weight: 400;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: var(--white);
+            width: 100%;
+            max-width: 450px;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-strong);
+            border: 1px solid rgba(215, 204, 200, 0.5);
+            border-top: 6px solid var(--primary);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 35px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 20px;
+        }
+
+        .card-header h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            background-color: #FCFAFA;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(191, 160, 122, 0.15);
+            background-color: var(--white);
+        }
+
+        .btn-container {
+            margin-top: 40px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(62, 39, 35, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(62, 39, 35, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .error-msg {
+            background-color: #FFEBEE;
+            color: #C62828;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border: 1px solid #FFCDD2;
+            text-align: center;
+        }
+
+        footer {
+            background: linear-gradient(to bottom, var(--dark), #1A100E);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 12px;
+            border-top: 4px solid var(--gold);
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px 5%;
+            }
+
+            .emblem {
+                margin-right: 0;
+                margin-bottom: 10px;
+                width: 60px;
+                height: 60px;
+            }
+
+            .header-text h1 {
+                font-size: 18px;
+            }
+
+            .header-text h3 {
+                font-size: 14px;
+            }
+
+            .header-text h2 {
+                font-size: 11px;
+            }
+
+            .top-bar {
+                padding: 8px 5%;
+                justify-content: center;
+                font-size: 9px;
+            }
+
+            .card {
+                padding: 30px 20px;
+                margin: 0 10px;
+            }
+
+            .card-header h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <span>தமிழ்</span> | <span>English</span>
+    </div>
+
+    <header>
+        <div class="emblem">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/TamilNadu_Logo.svg/1200px-TamilNadu_Logo.svg.png"
+                alt="TN Government Emblem">
+        </div>
+        <div class="header-text">
+            <h1>தமிழ்நாடு அரசு</h1>
+            <h3 style="color: var(--secondary); margin: 5px 0; font-size: 16px;">பொருநை புத்தகத் திருவிழா</h3>
+            <h2>Government of Tamil Nadu - Admin Portal</h2>
+        </div>
+    </header>
+
+   
+
+    <div class="main-content">
+        <div class="card">
+            <div class="card-header">
+                <h3>🔐 Staff Secure Login</h3>
+            </div>
+
+            {% if error %}
+            <div class="error-msg">
+                ⚠️ {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Registered Username</label>
+                    <input type="text" name="username" placeholder="Enter Username" required>
+                </div>
+                <div class="form-group">
+                    <label>Security Password</label>
+                    <input type="password" name="password" placeholder="Enter Password" required>
+                </div>
+                <button type="submit">Authentication Portal Login</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Designed and Developed by <strong>Joe and John</strong>.
+    </footer>
+
+</body>
+
+</html>
